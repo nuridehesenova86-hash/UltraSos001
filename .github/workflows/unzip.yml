@@ -14,6 +14,7 @@ jobs:
           unzip -o "UltraSos.zip"
           rm -f "UltraSos.zip"
           if [ -d "UltraSos-main" ]; then
+            rm -rf UltraSos-main/.github
             cp -rf UltraSos-main/. .
             rm -rf UltraSos-main
           fi
