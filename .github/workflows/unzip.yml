@@ -1,0 +1,24 @@
+name: Auto Unzip
+on:
+  workflow_dispatch:
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ZIP and Push
+        run: |
+          unzip -o "UltraSos.zip"
+          rm -f "UltraSos.zip"
+          if [ -d "UltraSos-main" ]; then
+            cp -rf UltraSos-main/. .
+            rm -rf UltraSos-main
+          fi
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Layihə faylları çıxarıldı"
+          git push
